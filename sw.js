@@ -92,19 +92,13 @@ self.addEventListener("fetch", function(event) {
     }
 
     event.respondWith(
-
-        caches
-            .match(event.request)
-            .then(function(cachedResponse) {
-
-                if (cachedResponse) {
-                    return cachedResponse;
-                }
-
-                return fetch(event.request);
-
+        caches.open(CACHE_NAME)
+            .then(function(cache) {
+                return cache.match(event.request);
             })
-
+            .then(function(cachedResponse) {
+                return cachedResponse || fetch(event.request);
+            })
     );
 
 });
