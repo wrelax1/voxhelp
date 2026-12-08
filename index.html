@@ -10,6 +10,58 @@
 
     <title>VoxHelp</title>
 
+	<script>
+    (async function () {
+
+        // Protection contre une boucle de redirection.
+        if (
+            window.location.origin !== "https://wrelax1.github.io" ||
+            !/^\/voxhelp\/(?:index\.html)?$/.test(window.location.pathname)
+        ) {
+            return;
+        }
+
+        // Préserver les applications déjà installées.
+        if (
+            window.matchMedia("(display-mode: standalone)").matches ||
+            navigator.standalone === true
+        ) {
+            return;
+        }
+
+        const target = "https://wrelax1.github.io/voxhelp-3/";
+
+        const controller = new AbortController();
+
+        const timeout = setTimeout(function () {
+            controller.abort();
+        }, 3000);
+
+        try {
+
+            const response = await fetch(target, {
+                method: "HEAD",
+                cache: "no-store",
+                signal: controller.signal
+            });
+
+            if (response.ok) {
+                window.location.replace(target);
+            }
+
+        } catch (error) {
+
+            // Conserver l'ancienne application.
+
+        } finally {
+
+            clearTimeout(timeout);
+
+        }
+
+    })();
+</script>
+
 	<link rel="manifest" href="manifest.json">
 	
 	<link rel="apple-touch-icon" href="icon-192.png">
